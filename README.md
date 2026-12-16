@@ -68,3 +68,13 @@ console.log('Ano Modelo:', vin.vis.anoModelo);
 ## 📄 Licença
 
 Distribuído sob licença MIT. Consulte o arquivo `LICENSE` para mais detalhes.
+
+
+## Estado e fonte (2026-12-15)
+
+- Marcas/modelos/anos/preço são buscados na API pública da Parallelum
+  (terceiro, sem chave) com cache; quando ela falha, há catálogo/preços de
+  referência embarcados (nov/2026) que podem estar defasados — confira o
+  mês de referência na resposta antes de usar como preço atual.
+- Sem chave obrigatória; cota gratuita por IP (chave não eleva plano);
+  escrita recusada (405). Worker ainda não publicado em conta localizada.
