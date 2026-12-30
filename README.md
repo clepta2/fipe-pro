@@ -5,7 +5,6 @@
 [![Status](https://img.shields.io/badge/Status-Produção%20Tier--1-success.svg)](#)
 [![Infra](https://img.shields.io/badge/Infra-Cloudflare%20Workers%20Anycast-orange.svg)](#)
 [![Latência](https://img.shields.io/badge/Latência-%3C2ms%20RAM%20Edge-blue.svg)](#)
-[![Auth](https://img.shields.io/badge/Auth-RFC%206750%20Bearer%20Token-emerald.svg)](#)
 [![License: Proprietary](https://img.shields.io/badge/License-Propriet%C3%A1ria-red.svg)](LICENSE)
 
 ---
