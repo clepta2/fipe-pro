@@ -23,15 +23,9 @@ O **Fipe Pro** centraliza a precificação e inteligência veicular nacional:
 
 ---
 
-## 📦 Matriz de Planos & Vazão Contínua
+## Acesso e cota
 
-| Plano | Limite RPM | Cota Diária | Prefixo de Chave | Latência |
-|---|---|---|---|---|
-| **Free / Sandbox** | 30 RPM | 500 req/dia | `fipe_free_` | &lt; 5ms Anycast |
-| **Starter (24/7)** | 60 RPM | 86.400 req/dia (1 req/s) | `fipe_start_` | &lt; 2ms Anycast |
-| **Pro** | 300 RPM | 250.000 req/dia (5 req/s) | `fipe_pro_` | &lt; 1ms Anycast |
-| **Business** | 1.200 RPM | 1.000.000 req/dia (20 req/s) | `fipe_biz_` | &lt; 1ms Anycast |
-| **Master Admin** | 3.000 RPM | Ilimitada (Bypass) | `fipe_master_` | &lt; 1ms Anycast |
+Leitura pública, sem chave: chave enviada não eleva limite nem plano. Cota antiabuso de 30 requisições por minuto e 500 por dia por IP. Escrita e exclusão respondem 405.
 
 ---
 
@@ -70,11 +64,6 @@ console.log('Ano Modelo:', vin.vis.anoModelo);
 Proprietária — todos os direitos reservados. Veja [LICENSE](LICENSE). Copyright (c) 2026 clepta2.
 
 
-## Estado e fonte (2026-12-15)
+## Fonte
 
-- Marcas/modelos/anos/preço são buscados na API pública da Parallelum
-  (terceiro, sem chave) com cache; quando ela falha, há catálogo/preços de
-  referência embarcados (nov/2026) que podem estar defasados — confira o
-  mês de referência na resposta antes de usar como preço atual.
-- Sem chave obrigatória; cota gratuita por IP (chave não eleva plano);
-  escrita recusada (405). Worker ainda não publicado em conta localizada.
+Marcas, modelos, anos e preços vêm da API pública da Parallelum (sem chave), com cache; quando ela falha, a API usa o catálogo e os preços de referência embarcados (nov/2026), rotulados na resposta. Confira o mês de referência na resposta antes de usar como preço atual.
